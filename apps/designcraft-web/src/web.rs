@@ -46,7 +46,7 @@ pub fn start() {
             return;
         }
         let graphics = GraphicsState::default();
-        let Some(canvas) = document.get_element_by_id(CANVAS_ID).and_then(|e| e.dyn_into::<web_sys::HtmlCanvasElement>().ok()) else {
+        let Some(canvas) = crate::carrier::canvas(CANVAS_ID) else {
             graphics_failed(&graphics, "Layout failed to start", "Reload this page to try again.", &format!("Missing canvas {CANVAS_ID}."));
             return;
         };
@@ -57,6 +57,7 @@ pub fn start() {
             create.instance_descriptor.backends = eframe::wgpu::Backends::GL;
         }
         let runner = eframe::WebRunner::new();
+        crate::carrier::keep(&runner);
         let creator_graphics = graphics.clone();
         let result = runner
             .start(
